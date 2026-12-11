@@ -1,52 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Management System - Login</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            /* Background image with overlay styling */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            padding-bottom:25px;
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
-  </head>
-  <style type="text/css">
-    #inputbtn:hover{cursor:pointer;}
-  </style>
-  <body style="background:url('images/4.jpg'); background-size: cover;">
-    <div class="container-fluid" style="margin-top:60px;margin-bottom:60px;color:#34495E;">
-      <div class="row">
-        <div class="col-md-1"></div>
-        <div class="col-md-4">
-          <div class="card">
-            <img src="images/cardback.jpg" class="card-img-top">
-            <div class="card-body">
-              <center>
-              <h5>Admin Login</h5><br>
-              <form class="form-group" method="POST" action="admin-panel.php">
-                <div class="row">
-                  <div class="col-md-4"><label>Username: </label></div>
-                  <div class="col-md-8"><input type="text" name="username" class="form-control" placeholder="enter username" required/></div><br><br>
-                  <div class="col-md-4"><label>Password: </label></div>
-                  <div class="col-md-8"><input type="password" class="form-control" name="password" placeholder="enter password" required/></div><br><br><br>
-                </div>
-                <center><input type="submit" id="inputbtn" name="login_submit" value="Login" class="btn btn-primary"></center>
-              </form>
-            
-              
-            </center>
-            </div>
-          </div>
+        }
+        .login-card h3 {
+            color: #333;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h3 class="text-center mb-4">System Login</h3>
+    
+    <form action="func.php" method="POST">
+        <div class="mb-3">
+            <label for="username" class="form-label fw-bold">Username:</label>
+            <input type="text" id="username" name="username" class="form-control" placeholder="Enter Username" required autocomplete="off">
         </div>
-         <div class="col-md-7"></div>
-      </div>
-    </div>
 
+        <div class="mb-3">
+            <label for="password" class="form-label fw-bold">Password:</label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="Enter Password" required>
+        </div>
 
+        <div class="mb-3">
+            <label for="role" class="form-label fw-bold">Login As:</label>
+            <select id="role" name="role" class="form-select" required>
+                <option value="Admin">Admin</option>
+                <option value="Trainer">Trainer</option>
+                <option value="Staff">Staff</option>
+                <option value="User">User</option>
+            </select>
+        </div>
 
+        <button type="submit" name="login_submit" class="btn btn-primary w-100 mt-3 fw-bold">Login</button>
+    </form>
+</div>
 
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js" integrity="sha384-h0AbiXch4ZDo7tp9hKZ4TsHbi047NrKGLO3SEJAg45jXxnGIfYzk4Si90RDIqNm1" crossorigin="anonymous"></script>
-  </body>
+</body>
 </html>

@@ -27,11 +27,11 @@
     <table class="table table-hover">
         <thead>
      <tr>
-            <th>First Name</th>
-            <th>Last Name</th>
+            <th>FullName</th>
          <th>Email id</th>
+         <th>contact</th>
          <th>Member ID</th>
-         <th>Trainer ID</th>
+         <th>Action</th>
         </tr>   
         </thead>
         <tbody>

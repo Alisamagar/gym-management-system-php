@@ -1,61 +1,54 @@
 <!DOCTYPE html>
-<?php include("func.php");?>
-<html>
+<?php include("func.php"); ?>
+<html lang="en">
 <head>
-	<title>Members details</title>
-	 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainer Details</title>
+    
+    <!-- Bootstrap 4 & FontAwesome -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-<div class="jumbotron" style="background: url('images/2.jpg') no-repeat;background-size: cover;height: 300px;"></div>	
+<body style="background-color: #f0f4f8; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
- <div class="container">
-<div class="card">
-     <div class="card-body" style="background-color:#3498DB;color:#ffffff;">
-         <div class="row">
-             <div class="col-md-1">
-    <a href="admin-panel.php" class="btn btn-light ">Go Back</a>
-             </div>
-             <div class="col-md-3"><h3> Trainer Information</h3></div>
-             <div class="col-md-8">
-         <form class="form-group" action="patient_search.php" method="post">
-          <div class="row">
-   
-                         
-                 </form></div></div></div>
-     <div class="card-body" style="background-color:#3498DB;color:#ffffff;">
-         <div class="card-body">
-    <table class="table table-hover">
-        <thead>
-     <tr>
-            <th>Trainer ID</th>
-            <th>Name</th>
-         <th>Phone</th>
-         
-        </tr>   
-        </thead>
-        <tbody>
-          <?php get_trainer(); ?>
-        </tbody>
-    </table>
-    <div class="card-body" style="background-color:#3498DB;color:FFFFFF;">
-                <h3>Register new Trainer</h3>
-                </div> 
-                <div class="card-body"></div>
-                <form class="form-group" action="func.php" method="post">
-                <label>Trainer ID</label>
-<input type="text" name="Trainer_id" class="form-control"><br>
- <label>Name</label>
-                    <input type="text" name="Name" class="form-control"><br>
-                    <label>Phone</label>
-<input type="text" name="phone" class="form-control"><br> 
-<input type="submit" class="btn btn-primary" name="tra_submit" value="Register">
-     </div>
-    </div>
-    </div>
-    
-    
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js" integrity="sha384-h0AbiXch4ZDo7tp9hKZ4TsHbi047NrKGLO3SEJAg45jXxnGIfYzk4Si90RDIqNm1" crossorigin="anonymous"></script>
-    </div>
-    </body>
+    <div class="container my-4">
+        <!-- Back Button -->
+        <a href="admin-panel.php" class="btn btn-light border mb-3"><i class="fa-solid fa-arrow-left mr-1"></i> Go Back</a>
+
+        <!-- Trainer Table Card -->
+        <div class="card mb-4 shadow-sm" style="border: none;">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="m-0" style="font-size: 20px;">Trainer Information</h4>
+                
+                <!-- Fixed Search Form -->
+                <form class="form-inline" action="trainer_search.php" method="post">
+                    <input class="form-control form-control-sm mr-2" type="search" name="search" placeholder="Search Trainer" aria-label="Search" required>
+                    <button class="btn btn-light btn-sm text-primary font-weight-bold" type="submit" name="trainer_search_submit">Search</button>
+                </form>
+            </div>
+            
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Trainer ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php get_trainer(); ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
 </html>

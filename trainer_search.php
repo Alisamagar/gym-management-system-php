@@ -18,8 +18,7 @@ if(isset($_POST['patient_search_submit']))
     <table class='table table-hover'>
         <thead>
      <tr>
-            <th>First name</th>
-            <th>Last name</th>
+            <th>FullName</th>
          <th>Email id</th>
          <th>Contact</th>
          <th>Trainer ID</th>
@@ -28,15 +27,13 @@ if(isset($_POST['patient_search_submit']))
         <tbody>
         </div></div>";
     while ($row=mysqli_fetch_array($result)){
-          $fname=$row ['fname'];
-    $lname=$row['lname'];
-    $email=$row['email'];
+    $FullName=$row['FullName'];
+    $Email=$row['Email'];
     $contact=$row['contact'];
     $docapp=$row ['docapp'];
         echo " <tr>
-        <td>$fname</td>
-        <td>$lname</td>
-        <td>$email</td>
+        <td>$FullName</td>
+        <td>$Email</td>
         <td>$contact</td>
         <td>$docapp</td>
         </tr>";

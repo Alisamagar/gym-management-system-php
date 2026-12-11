@@ -3,6 +3,6 @@
 $dbServername = "localhost";
 $dbUsername = "root";
 $dbPassword = "";
-$dbName = "jym_system";
+$dbName = "gym_db";
 
 $conn = mysqli_connect($dbServername, $dbUsername, $dbPassword, $dbName);
